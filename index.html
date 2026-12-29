@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>La forma más simple con IA</title>
+<meta name="claude:search" content="Presentación ilustrada y animada para el video ancla de Germán Narváez: la forma más simple de ganar plata con Claude creando y vendiendo un ebook. Un avatar estilo muñeco acompaña cada slide haciendo el recorrido: encontrar la idea, crear el ebook con Claude, publicarlo en Impultienda o Shopify, ponerle precio y venderlo con contenido. Fondo con auroras y glow, notas de orador. CTA a la palabra PROMPT.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--tinta:#0A0D13;--card:#141b26;--card2:#1d2634;--papel:#F3F1E9;--sage:#A9D18E;--lime:#C9F58C;--coral:#FF5B4C;--gold:#FFC24B;--sky:#58b6ff;--muted:#8b95a6;--line:rgba(243,241,233,.16);--display:'Space Grotesk',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}ul.points li{opacity:1!important;transform:none!important}}
+html,body{height:100%;margin:0}
+body{background:var(--tinta);color:var(--papel);font-family:var(--body);overflow:hidden;color-scheme:dark}
+#aura{position:fixed;inset:-20%;z-index:0;filter:blur(72px) saturate(130%);opacity:.85}
+.blob{position:absolute;border-radius:50%;mix-blend-mode:screen;will-change:transform}
+.b1{width:48vw;height:48vw;background:radial-gradient(circle,#A9D18E,transparent 65%);left:-6vw;top:-6vw;animation:f1 18s ease-in-out infinite}
+.b2{width:42vw;height:42vw;background:radial-gradient(circle,#2f8f6b,transparent 65%);right:-8vw;top:8vw;animation:f2 22s ease-in-out infinite}
+.b3{width:38vw;height:38vw;background:radial-gradient(circle,#C9F58C,transparent 62%);left:30vw;bottom:-12vw;animation:f3 26s ease-in-out infinite}
+.b4{width:30vw;height:30vw;background:radial-gradient(circle,#58b6ff,transparent 60%);right:20vw;bottom:-6vw;opacity:.4;animation:f2 20s ease-in-out infinite reverse}
+@keyframes f1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(8vw,6vw) scale(1.15)}}
+@keyframes f2{0%,100%{transform:translate(0,0) scale(1.05)}50%{transform:translate(-7vw,5vw) scale(.9)}}
+@keyframes f3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-5vw,-7vw) scale(1.2)}}
+#grain{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 120% at 50% 15%,transparent 42%,rgba(5,7,11,.88) 100%)}
+.stage{position:fixed;inset:0;z-index:3;display:flex;align-items:center;padding:clamp(14px,2.8vw,44px);pointer-events:none}
+.slidewrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(16px,3vw,44px);align-items:center;width:100%;max-width:1600px;margin:0 auto;opacity:0;transform:translateY(20px) scale(.985);filter:blur(7px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1),filter .55s ease}
+.slidewrap.in{opacity:1;transform:none;filter:none}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-family:var(--display);font-weight:600;letter-spacing:.13em;text-transform:uppercase;font-size:clamp(10px,1.2vw,13px);color:#0b1308;background:linear-gradient(90deg,var(--lime),var(--sage));padding:7px 14px;border-radius:999px;margin:0 0 18px;box-shadow:0 6px 26px rgba(169,209,142,.4)}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:#0b1308;animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+h1{font-family:var(--display);font-weight:700;line-height:1.02;letter-spacing:-.025em;margin:0;font-size:clamp(34px,5.4vw,76px);max-width:15ch;text-wrap:balance;background:linear-gradient(100deg,#fff 10%,var(--lime) 55%,var(--sage) 92%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 26px rgba(169,209,142,.22))}
+.lead{font-size:clamp(16px,1.7vw,23px);line-height:1.5;max-width:42ch;margin:20px 0 0;color:#e6e3d9}
+ul.points{list-style:none;padding:0;margin:24px 0 0;max-width:48ch;display:flex;flex-direction:column;gap:11px}
+ul.points li{position:relative;padding:13px 17px 13px 44px;font-size:clamp(15px,1.55vw,20px);line-height:1.36;color:#eceadf;background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(6px);opacity:0;transform:translateX(-14px)}
+ul.points li.show{animation:pop .5s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+ul.points li::before{content:"";position:absolute;left:15px;top:50%;margin-top:-6px;width:13px;height:13px;border-radius:4px;background:linear-gradient(135deg,var(--lime),var(--sage));box-shadow:0 0 12px var(--sage);transform:rotate(45deg)}
+.cta{margin-top:24px;display:inline-flex;align-items:center;gap:13px;background:linear-gradient(90deg,var(--lime),var(--sage));color:#0a1206;font-family:var(--display);font-weight:700;font-size:clamp(14px,1.5vw,19px);padding:16px 22px;border-radius:15px;max-width:46ch;line-height:1.3;box-shadow:0 12px 50px rgba(169,209,142,.45);animation:ctapulse 2.2s ease-in-out infinite}
+@keyframes ctapulse{0%,100%{box-shadow:0 12px 44px rgba(169,209,142,.3);transform:translateY(0)}50%{box-shadow:0 18px 66px rgba(201,245,140,.62);transform:translateY(-3px)}}
+.art{display:flex;justify-content:center;align-items:center;min-width:0}
+.art svg{width:100%;height:auto;max-height:90vh;overflow:visible}
+svg text{font-family:var(--display);fill:var(--papel)}
+.flo{animation:flo 4s ease-in-out infinite}@keyframes flo{50%{transform:translateY(-9px)}}
+.flo2{animation:flo 4.6s ease-in-out infinite;animation-delay:-1.5s}
+.flo3{animation:flo 5.2s ease-in-out infinite;animation-delay:-3s}
+.pls{animation:pls 2s ease-in-out infinite}@keyframes pls{50%{transform:scale(1.07)}}
+.rise{animation:rise 3s ease-in-out infinite}@keyframes rise{0%{transform:translateY(8px);opacity:0}30%{opacity:1}100%{transform:translateY(-26px);opacity:0}}
+.glg{filter:drop-shadow(0 0 7px rgba(255,194,75,.6))}
+.svgrow *{transform-box:fill-box;transform-origin:center}
+.bar{position:fixed;left:0;top:0;height:4px;background:linear-gradient(90deg,var(--lime),var(--sage));z-index:6;transition:width .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 18px var(--sage)}
+.hud{position:fixed;z-index:7;display:flex;gap:9px;align-items:center}.hud.br{right:22px;bottom:22px}
+.btn{pointer-events:auto;cursor:pointer;background:rgba(18,24,35,.7);border:1px solid var(--line);color:var(--papel);width:46px;height:46px;border-radius:12px;display:grid;place-items:center;backdrop-filter:blur(10px);transition:background .2s,border-color .2s,transform .15s}
+.btn:hover{background:rgba(169,209,142,.2);border-color:var(--sage);transform:translateY(-2px)}
+.btn:focus-visible{outline:2px solid var(--sage);outline-offset:2px}.btn svg{width:20px;height:20px}
+.dots{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:7;display:flex;gap:9px}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(243,241,233,.22);cursor:pointer;border:0;padding:0;transition:transform .25s,background .25s,box-shadow .25s}
+.dot.on{background:var(--lime);transform:scale(1.4);box-shadow:0 0 14px var(--sage)}
+.counter{position:fixed;right:24px;top:22px;z-index:7;font-family:var(--display);font-weight:700;font-size:15px;color:var(--muted)}.counter b{color:var(--lime);font-size:20px}
+#notes{position:fixed;left:0;right:0;bottom:0;z-index:8;background:rgba(8,11,16,.97);border-top:1px solid var(--line);padding:22px clamp(24px,6vw,90px) 26px;max-height:46vh;overflow:auto;transform:translateY(102%);transition:transform .35s ease;backdrop-filter:blur(12px)}
+#notes.open{transform:none}
+#notes h3{font-family:var(--display);margin:0 0 10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+#notes p{margin:0 0 12px;font-size:clamp(14px,1.5vw,17px);line-height:1.6;color:#d9d6cc;max-width:82ch}
+#notes p.ctaNote{color:var(--lime);font-weight:600}
+.help{position:fixed;left:22px;top:20px;z-index:7;font-size:12px;color:var(--muted);line-height:1.7;pointer-events:none}.help b{color:var(--papel);font-family:var(--display)}
+@media (max-width:900px){.slidewrap{grid-template-columns:1fr;gap:16px}.art svg{max-height:40vh}.help{display:none}.counter{top:14px;right:14px}}
+</style>
+</head>
+<body>
+<div id="aura"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
+<div id="grain"></div>
+<div class="bar" id="bar"></div>
+<div class="counter"><b id="cnum">1</b> / <span id="ctot">9</span></div>
+<div class="help"><b>←/→</b> cambiar · <b>N</b> notas · <b>F</b> pantalla completa</div>
+<div class="stage"><div class="slidewrap" id="slide"></div></div>
+<div class="dots" id="dots"></div>
+<div class="hud br">
+  <button class="btn" id="notesBtn" title="Notas (N)" aria-label="Notas de orador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 10h16M4 15h10"/></svg></button>
+  <button class="btn" id="fsBtn" title="Pantalla completa (F)" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button class="btn" id="prev" title="Anterior (←)" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button class="btn" id="next" title="Siguiente (→)" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+<div id="notes"><h3>Notas de orador</h3><div id="notesBody"></div></div>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+const CTA='Escribime la palabra PROMPT por Instagram (@ger_narvaez) y te mando los prompts que uso.';
+
+/* ===== AVATAR recurrente (mismo personaje en todas las slides) ===== */
+function AV(pose){
+ const skin='#F2C8A0',shirt='#A9D18E',pants='#2b3444',hair='#3a2f26';
+ let arms='';
+ if(pose==='cheer') arms=`<rect x="-30" y="-118" width="12" height="42" rx="6" fill="${skin}" transform="rotate(32 -30 -118)"/><rect x="18" y="-118" width="12" height="42" rx="6" fill="${skin}" transform="rotate(-32 18 -118)"/>`;
+ else if(pose==='point') arms=`<rect x="-30" y="-92" width="12" height="42" rx="6" fill="${shirt}" transform="rotate(12 -30 -92)"/><rect x="16" y="-98" width="52" height="12" rx="6" fill="${skin}"/><circle cx="70" cy="-92" r="7" fill="${skin}"/>`;
+ else if(pose==='type') arms=`<rect x="-26" y="-90" width="12" height="34" rx="6" fill="${shirt}" transform="rotate(34 -26 -90)"/><rect x="14" y="-90" width="12" height="34" rx="6" fill="${shirt}" transform="rotate(-34 14 -90)"/>`;
+ else if(pose==='hold') arms=`<rect x="-32" y="-96" width="12" height="40" rx="6" fill="${shirt}" transform="rotate(30 -32 -96)"/><rect x="20" y="-96" width="12" height="40" rx="6" fill="${shirt}" transform="rotate(-30 20 -96)"/>`;
+ else arms=`<rect x="-30" y="-92" width="12" height="44" rx="6" fill="${shirt}" transform="rotate(9 -30 -92)"/><rect x="18" y="-92" width="12" height="44" rx="6" fill="${shirt}" transform="rotate(-9 18 -92)"/>`;
+ return `<g>
+  <rect x="-15" y="-50" width="13" height="50" rx="6" fill="${pants}"/><rect x="2" y="-50" width="13" height="50" rx="6" fill="${pants}"/>
+  <rect x="-23" y="-100" width="46" height="56" rx="16" fill="${shirt}"/>
+  ${arms}
+  <circle cx="0" cy="-120" r="23" fill="${skin}"/>
+  <path d="M-23 -122 a23 23 0 0 1 46 0 l0 3 q-23 -13 -46 0Z" fill="${hair}"/>
+  <circle cx="-8" cy="-120" r="2.9" fill="#2a2320"/><circle cx="8" cy="-120" r="2.9" fill="#2a2320"/>
+  <path d="M-7 -110 q7 6 14 0" stroke="#2a2320" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ </g>`;
+}
+const COINS=(x,y,n)=>Array.from({length:n},(_,i)=>`<g class="rise" style="animation-delay:${-i*0.7}s"><g transform="translate(${x+i*22},${y})"><circle r="13" fill="#FFC24B" class="glg"/><text y="5" font-size="13" font-weight="700" fill="#7a4d08" text-anchor="middle">$</text></g></g>`).join('');
+
+/* ===== ESCENAS ===== */
+const ART={
+resultado:`<svg viewBox="0 0 560 470" class="svgrow" role="img" aria-label="El avatar festeja una venta">
+ <ellipse cx="150" cy="430" rx="92" ry="16" fill="rgba(0,0,0,.3)"/>
+ <g transform="translate(150,430) scale(1.15)" class="flo">${AV('cheer')}</g>
+ <g transform="translate(300,110)" class="flo2"><rect x="0" y="0" width="230" height="200" rx="18" fill="#141b26" stroke="#2c3850"/><rect x="0" y="0" width="230" height="38" rx="18" fill="#1d2634"/><circle cx="20" cy="19" r="5" fill="#FF5B4C"/><circle cx="37" cy="19" r="5" fill="#FFC24B"/><circle cx="54" cy="19" r="5" fill="#A9D18E"/>
+   <text x="22" y="82" font-size="18" fill="#9aa4b4">Ventas de hoy</text>
+   <text x="22" y="134" font-size="46" font-weight="700" fill="#C9F58C">Venta ✓</text>
+   <rect x="22" y="152" width="186" height="12" rx="6" fill="#243040"/><rect x="22" y="152" width="120" height="12" rx="6" fill="#6f9a52"/>
+   <text x="22" y="186" font-size="15" fill="#8b95a6">se vende solo mientras hacés otra cosa</text>
+ </g>
+ ${COINS(250,360,4)}
+ <g transform="translate(150,235)" class="pls"><rect x="-54" y="-24" width="108" height="46" rx="23" fill="#C9F58C"/><text y="8" font-size="20" font-weight="700" fill="#0b1308" text-anchor="middle">¡VENDIDO!</text></g>
+</svg>`,
+
+simple:`<svg viewBox="0 0 560 470" class="svgrow" role="img" aria-label="Por qué es la más simple">
+ <ellipse cx="110" cy="430" rx="80" ry="15" fill="rgba(0,0,0,.3)"/>
+ <g transform="translate(110,430) scale(1.1)" class="flo">${AV('neutral')}</g>
+ ${[['Menos pasos','ni programar ni diseñar','#A9D18E',40],['Menos riesgo','sin stock ni plata adelantada','#C9F58C',170],['Sin clientes','la página vende por vos','#58b6ff',300]].map((c,i)=>`
+ <g transform="translate(250,${c[3]})" class="flo${i===1?'2':i===2?'3':''}"><rect x="0" y="0" width="290" height="104" rx="16" fill="#141b26" stroke="${c[2]}"/>
+   <circle cx="52" cy="52" r="30" fill="rgba(169,209,142,.12)" stroke="${c[2]}"/><text x="52" y="64" font-size="30" font-weight="700" fill="${c[2]}" text-anchor="middle">${i+1}</text>
+   <text x="100" y="46" font-size="21" font-weight="700" fill="#F3F1E9">${c[0]}</text>
+   <text x="100" y="74" font-size="15" fill="#9aa4b4">${c[1]}</text>
+ </g>`).join('')}
+</svg>`,
+
+idea:`<svg viewBox="0 0 560 470" class="svgrow" role="img" aria-label="El avatar le pide ideas a Claude">
+ <ellipse cx="120" cy="430" rx="82" ry="15" fill="rgba(0,0,0,.3)"/>
+ <g transform="translate(120,430) scale(1.1)" class="flo">${AV('point')}</g>
+ <g transform="translate(250,70)" class="flo2"><rect x="0" y="0" width="290" height="330" rx="18" fill="#141b26" stroke="#2c3850"/>
+   <rect x="0" y="0" width="290" height="40" rx="18" fill="#1d2634"/><circle cx="24" cy="20" r="6" fill="#C9F58C"/><text x="44" y="26" font-size="15" fill="#cfe6bd">Claude</text>
+   <rect x="20" y="58" width="200" height="34" rx="12" fill="#243040"/><text x="34" y="80" font-size="14" fill="#cbd3de">Dame 10 ideas de ebook…</text>
+   ${['Finanzas para autónomos','Glúteos en casa','Dormir mejor sin pastillas','Primer negocio con IA'].map((t,i)=>`<g transform="translate(20,${110+i*52})"><rect x="0" y="0" width="250" height="40" rx="12" fill="#2a3a24"/><circle cx="24" cy="20" r="10" fill="#FFC24B"/><path d="M24 15 v6 M21 24 h6" stroke="#7a4d08" stroke-width="2"/><text x="44" y="25" font-size="14" font-weight="600" fill="#e6e3d9">${t}</text></g>`).join('')}
+ </g>
+</svg>`,
+
+crear:`<svg viewBox="0 0 560 470" class="svgrow" role="img" aria-label="El avatar crea el ebook con Claude">
+ <ellipse cx="130" cy="432" rx="88" ry="16" fill="rgba(0,0,0,.3)"/>
+ <g transform="translate(130,432) scale(1.1)" class="flo">${AV('type')}</g>
+ <rect x="86" y="384" width="100" height="14" rx="5" fill="#243040"/>
+ <g transform="translate(300,80)" class="flo2 glg"><rect x="0" y="0" width="190" height="270" rx="16" fill="#263247" stroke="#C9F58C"/><rect x="0" y="0" width="190" height="74" rx="16" fill="#C9F58C"/><text x="22" y="48" font-size="22" font-weight="700" fill="#0b1308">EBOOK</text>
+   <rect x="22" y="104" width="120" height="11" rx="5" fill="#7b8699"/><rect x="22" y="128" width="150" height="11" rx="5" fill="#49556b"/><rect x="22" y="152" width="96" height="11" rx="5" fill="#49556b"/><rect x="22" y="186" width="150" height="11" rx="5" fill="#49556b"/><rect x="22" y="210" width="110" height="11" rx="5" fill="#49556b"/></g>
+ <path d="M210 230 q40 -30 80 -30" stroke="#C9F58C" stroke-width="3" fill="none" stroke-dasharray="6 6"/><path d="M286 196 l10 4 l-6 9Z" fill="#C9F58C"/>
+ <text x="300" y="380" font-size="16" fill="#9cc37f">vos sos el filtro: tus ejemplos, tu voz</text>
+</svg>`,
+
+portada:`<svg viewBox="0 0 560 470" class="svgrow" role="img" aria-label="El avatar presenta el ebook terminado">
+ <ellipse cx="130" cy="432" rx="86" ry="16" fill="rgba(0,0,0,.3)"/>
+ <g transform="translate(130,432) scale(1.1)" class="flo">${AV('hold')}</g>
+ <g transform="translate(300,86)" class="flo2 glg"><rect x="0" y="0" width="200" height="290" rx="16" fill="#1d2634" stroke="#C9F58C" stroke-width="2"/><rect x="0" y="0" width="200" height="120" rx="16" fill="#FF8ab0"/>
+   <g transform="translate(100,60)" fill="#0b1308"><rect x="-34" y="-9" width="68" height="18" rx="5"/><rect x="-46" y="-20" width="14" height="40" rx="4"/><rect x="32" y="-20" width="14" height="40" rx="4"/></g>
+   <text x="20" y="162" font-size="24" font-weight="700" fill="#F3F1E9">Glúteos</text><text x="20" y="190" font-size="19" fill="#cbd3de">en casa</text>
+   <text x="20" y="222" font-size="14" fill="#8b95a6">EBOOK · 20 min/día</text>
+   <rect x="20" y="238" width="96" height="36" rx="18" fill="#C9F58C"/><text x="68" y="262" font-size="19" font-weight="700" fill="#0b1308" text-anchor="middle">$19</text></g>
+ <g transform="translate(470,110)" class="pls"><circle r="26" fill="#6f9a52"/><path d="M-10 0 l7 8 l15 -18" stroke="#0b1308" stroke-width="4" fill="none"/></g>
+</svg>`,
+
+vender:`<svg viewBox="0 0 560 470" class="svgrow" role="img" aria-label="El avatar sube el ebook a la tienda">
+ <ellipse cx="110" cy="432" rx="80" ry="15" fill="rgba(0,0,0,.3)"/>
+ <g transform="translate(110,432) scale(1.05)" class="flo">${AV('point')}</g>
+ <g transform="translate(240,70)" class="flo2"><rect x="0" y="0" width="300" height="320" rx="18" fill="#141b26" stroke="#2c3850"/>
+   <rect x="0" y="0" width="300" height="40" rx="18" fill="#1d2634"/>
+   <rect x="20" y="52" width="130" height="34" rx="10" fill="#A9D18E"/><text x="85" y="74" font-size="14" font-weight="700" fill="#0b1308" text-anchor="middle">Impultienda</text>
+   <rect x="160" y="52" width="120" height="34" rx="10" fill="#243040"/><text x="220" y="74" font-size="14" font-weight="600" fill="#cbd3de" text-anchor="middle">Shopify</text>
+   <g transform="translate(40,110)"><rect x="0" y="0" width="100" height="130" rx="10" fill="#1d2634" stroke="#36435c"/><rect x="0" y="0" width="100" height="50" rx="10" fill="#FF8ab0"/><rect x="12" y="64" width="76" height="8" rx="4" fill="#59647a"/><rect x="12" y="80" width="56" height="8" rx="4" fill="#3c465a"/></g>
+   <text x="162" y="130" font-size="15" fill="#9aa4b4">Producto digital</text>
+   <text x="162" y="158" font-size="26" font-weight="700" fill="#C9F58C">$19</text>
+   <rect x="162" y="178" width="118" height="42" rx="12" fill="#C9F58C"/><text x="221" y="205" font-size="16" font-weight="700" fill="#0b1308" text-anchor="middle">Pagar</text>
+   <text x="40" y="270" font-size="13" fill="#8b95a6">entrega automática · pago seguro</text>
+ </g>
+ <path d="M150 300 q40 20 86 10" stroke="#C9F58C" stroke-width="3" fill="none" stroke-dasharray="6 6"/><path d="M232 304 l10 6 l-9 7Z" fill="#C9F58C"/>
+</svg>`,
+
+precio:`<svg viewBox="0 0 560 470" class="svgrow" role="img" aria-label="Cuánto cobrar">
+ <ellipse cx="130" cy="430" rx="86" ry="16" fill="rgba(0,0,0,.3)"/>
+ <g transform="translate(130,430) scale(1.12)" class="flo">${AV('neutral')}</g>
+ <g transform="translate(290,120)" class="flo2"><g transform="rotate(-8)"><path d="M0 40 L60 0 L300 0 Q320 0 320 20 L320 150 Q320 170 300 170 L60 170 L0 130 Z" fill="#C9F58C"/><circle cx="48" cy="85" r="14" fill="#0a1206"/>
+   <text x="190" y="80" font-size="52" font-weight="700" fill="#0a1206" text-anchor="middle">$15–40</text>
+   <text x="190" y="120" font-size="18" font-weight="600" fill="#1c3a0e" text-anchor="middle">por resolver el problema</text></g></g>
+ <text x="300" y="340" font-size="16" fill="#9cc37f" text-anchor="middle">no cobrás por las páginas</text>
+</svg>`,
+
+marketing:`<svg viewBox="0 0 560 470" class="svgrow" role="img" aria-label="El avatar promociona con un Reel gratis">
+ <ellipse cx="120" cy="432" rx="82" ry="15" fill="rgba(0,0,0,.3)"/>
+ <g transform="translate(120,432) scale(1.08)" class="flo">${AV('hold')}</g>
+ <g transform="translate(290,56)" class="flo2 glg"><rect x="0" y="0" width="180" height="350" rx="24" fill="#0b1016" stroke="#C9F58C"/><rect x="12" y="14" width="156" height="322" rx="16" fill="#20304a"/>
+   <rect x="26" y="34" width="134" height="22" rx="7" fill="#C9F58C"/><text x="34" y="50" font-size="13" font-weight="700" fill="#0b1308">3 SEÑALES DE QUE…</text>
+   <text x="34" y="82" font-size="14" font-weight="700" fill="#fff">1. …</text>
+   <text x="34" y="108" font-size="14" font-weight="700" fill="#fff">2. …</text>
+   <rect x="26" y="128" width="140" height="46" rx="10" fill="rgba(201,245,140,.18)"/><text x="96" y="148" font-size="12" fill="#C9F58C" text-anchor="middle">el paso completo</text><text x="96" y="165" font-size="12" font-weight="700" fill="#C9F58C" text-anchor="middle">está en la guía →</text>
+   <g fill="#fff" opacity=".9"><path d="M150 230 c-6 -8 -18 -2 -14 8 c2 6 14 12 14 12 s12 -6 14 -12 c4 -10 -8 -16 -14 -8Z"/><text x="150" y="266" font-size="11" fill="#fff" text-anchor="middle">1.2k</text></g>
+ </g>
+ <text x="330" y="430" font-size="15" fill="#9aa4b4" text-anchor="middle">gratis · pedile 50 a Claude</text>
+</svg>`,
+
+cierre:`<svg viewBox="0 0 560 470" class="svgrow" role="img" aria-label="Cierre: escribí PROMPT">
+ <ellipse cx="140" cy="432" rx="90" ry="16" fill="rgba(0,0,0,.3)"/>
+ <g transform="translate(140,432) scale(1.18)" class="flo">${AV('point')}</g>
+ <g transform="translate(300,150)" class="pls"><rect x="0" y="0" width="250" height="110" rx="20" fill="#C9F58C"/><text x="125" y="48" font-size="20" font-weight="700" fill="#0a1206" text-anchor="middle">Escribí "PROMPT"</text><text x="125" y="82" font-size="17" font-weight="600" fill="#1c3a0e" text-anchor="middle">@ger_narvaez</text></g>
+ <g transform="translate(300,300)"><rect x="0" y="0" width="250" height="50" rx="12" fill="#141b26" stroke="#2c3850"/><text x="20" y="32" font-size="14" fill="#9aa4b4">y te mando los prompts que uso</text></g>
+ ${COINS(330,140,3)}
+</svg>`
+};
+
+const SLIDES=[
+ {scene:'resultado',kicker:'La más simple · con Claude',title:'Esto se vende solo',lead:'Un ebook que me armó Claude, publicado en mi tienda, vendiéndose mientras hago otra cosa.',
+  notes:['Si querés la forma más simple que conozco de ganar plata con IA, este video te la muestra entera.','Esto es un ebook que me armó Claude de punta a punta, está publicado en mi tienda y se vende solo mientras hago otra cosa. Un producto, una herramienta, un proceso. Te lo muestro completo, en pantalla, sin cortes raros.']},
+ {scene:'simple',kicker:'Por qué es la más simple',title:'Menos pasos, menos riesgo, sin clientes',points:['Menos pasos: ni programar, ni diseñar, ni grabar.','Menos riesgo: sin stock, sin plata adelantada.','Sin atender a nadie: la página vende por vos.'],
+  notes:['Hay mil formas de ganar plata con IA. Esta es la más simple —dije simple, no mágica— por tres razones: menos pasos, menos riesgo, y sin tener que atender clientes uno por uno.','Te soy derecho: esto no es un botón mágico, yo le meto trabajo. Yo sí tengo un programa para quien quiere ir más rápido, pero todo el paso a paso te lo doy gratis acá. No necesitás comprarme nada para arrancar hoy.']},
+ {scene:'idea',kicker:'Paso 1 · la idea',title:'Una idea que resuelva un problema real',points:['Si la idea es mala, no vendés nada.','Le pedís a Claude 10 ideas de ebook para tu nicho.','Cada una resuelve un problema que la gente ya busca resolver.'],
+  notes:['Lo más importante de todo: si la idea es mala, no vendés nada. Tiene que resolver un problema que la gente ya está buscando resolver.','Sin herramientas raras: le pedís a Claude "dame 10 ideas de ebook para mi nicho, cada una que resuelva un problema puntual, con título, para quién es y qué dolor resuelve". Elegís la que más te cierra y seguimos.']},
+ {scene:'crear',kicker:'Paso 2 · crear con Claude',title:'Claude te arma el ebook entero',points:['Un prompt y te lo escribe capítulo por capítulo.','Vos sos el filtro: tus ejemplos, tu voz, tus casos.','Eso lo hace tuyo y no un refrito.'],
+  notes:['Ahora le pedimos el producto entero con un prompt: "creá un ebook completo sobre este título, en capítulos, lenguaje simple, para esta persona".','No me senté a escribir nada: me dio el ebook interactivo. Y antes de que salten con "la IA inventa": por eso vos sos el filtro. Lo leés, le metés tus ejemplos y tu forma de hablar, y corregís. Eso lo hace tuyo.']},
+ {scene:'portada',kicker:'Paso 3 · terminado',title:'Nombre, portada y listo',lead:'Le pedís a Claude el nombre y la descripción; la portada la hacés en Canva o con IA.',points:['En lo que tardás en ver un capítulo de una serie, lo tenés.'],
+  notes:['Le pedís a Claude un nombre que enganche y una descripción que dé ganas de comprarlo. La portada la armás en Canva gratis o con una imagen de IA. En lo que tardás en ver un capítulo de una serie, ya tenés el producto terminado.']},
+ {scene:'vender',kicker:'Cómo venderlo',title:'Lo publicás en Impultienda o Shopify',points:['Subís el ebook como producto digital: entrega automática.','Título, descripción, portada y precio.','Agarrás el link: a ahí va a apuntar todo tu contenido.'],
+  notes:['Necesitás un lugar donde la gente lo vea y lo pague. Impultienda es lo más simple para LATAM: creás la tienda, subís el ebook como producto digital, le ponés precio, conectás Mercado Pago y listo. Entrega automática.','Shopify es la opción si querés algo más de marca: armás una página limpia con título, descripción, portada y botón de pago. Agarrás el link, que es a donde vas a mandar todo tu contenido.']},
+ {scene:'precio',kicker:'Cuánto cobrar',title:'Entre 15 y 40 dólares',lead:'No le tengas miedo al precio: no cobrás por las páginas, cobrás por resolver el problema.',
+  notes:['Un ebook así suele ir entre 15 y 40 dólares, o su equivalente en pesos. No le tengas miedo al precio: no estás cobrando por las páginas, estás cobrando por resolverle el problema a esa persona.']},
+ {scene:'marketing',kicker:'Marketing gratis',title:'Un posteo de lista con gancho',points:['"3 señales de que… la número 1 te sorprende".','Das la 1 y la 2, y en el medio el llamado a la guía.','Pedile a Claude 50 de estos para tu nicho.'],
+  notes:['El producto y la tienda no sirven si nadie los ve, y esto es gratis: contenido corto. Un formato que funciona siempre es el posteo o Reel de lista con gancho: das la señal 1 y la 2, y en el medio metés el llamado a la acción: "el paso a paso completo está en la guía, te dejo el link".','Cuando ponés "número 1", la cabeza ya sabe que hay un "número 2", y la persona se queda. Y le podés pedir a Claude que te genere 50 de estos para tu nicho.']},
+ {scene:'cierre',kicker:'Próximo paso',cta:true,title:'Te paso los prompts que uso',points:['Encontrás la idea, Claude arma el ebook, lo publicás, lo movés gratis.','No es magia, es laburo. Pero lo que tardaba meses hoy es una tarde.'],
+  notes:['Resumen: encontrás una idea que resuelve un problema, le pedís el ebook a Claude, lo publicás en Impultienda o Shopify y lo movés gratis con contenido corto. La forma más simple que conozco.',CTA+' Te mando el de las ideas y el que arma el ebook entero. Nos vemos en el próximo.']}
+];
+
+const slideEl=document.getElementById('slide'),notesBody=document.getElementById('notesBody'),dotsEl=document.getElementById('dots'),bar=document.getElementById('bar');
+document.getElementById('ctot').textContent=SLIDES.length;
+SLIDES.forEach((s,i)=>{const b=document.createElement('button');b.className='dot';b.setAttribute('aria-label','Ir a '+(i+1));b.onclick=()=>go(i);dotsEl.appendChild(b);});
+const ctaSVG='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16v12H5.2L4 17.5z"/><path d="M8 9h8M8 12h5"/></svg>';
+function renderText(i){const s=SLIDES[i];
+  let t='<p class="kicker">'+s.kicker+'</p><h1>'+s.title+'</h1>';
+  if(s.lead) t+='<p class="lead">'+s.lead+'</p>';
+  if(s.points){t+='<ul class="points">';s.points.forEach(p=>t+='<li>'+p+'</li>');t+='</ul>';}
+  if(s.cta) t+='<div class="cta">'+ctaSVG+'<span>'+CTA+'</span></div>';
+  slideEl.innerHTML='<div class="col">'+t+'</div><div class="art">'+(ART[s.scene]||'')+'</div>';
+  let n='';s.notes.forEach(p=>{const c=p.indexOf('PROMPT')>-1&&p.indexOf('Instagram')>-1;n+='<p'+(c?' class="ctaNote"':'')+'>'+p+'</p>';});
+  notesBody.innerHTML=n;
+  requestAnimationFrame(()=>{slideEl.classList.add('in');const lis=slideEl.querySelectorAll('.points li');lis.forEach((li,k)=>{li.style.animationDelay=(0.28+k*0.1)+'s';li.classList.add('show');});});}
+let cur=0;
+function go(i){if(i<0||i>=SLIDES.length||i===cur)return;slideEl.classList.remove('in');cur=i;
+  setTimeout(()=>renderText(cur),260);bar.style.width=(cur/(SLIDES.length-1)*100)+'%';document.getElementById('cnum').textContent=cur+1;
+  [...dotsEl.children].forEach((d,k)=>d.classList.toggle('on',k===cur));}
+const nextS=()=>go(cur+1),prevS=()=>go(cur-1);
+document.getElementById('next').onclick=nextS;document.getElementById('prev').onclick=prevS;
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();nextS();}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prevS();}else if(k==='n')toggleNotes();else if(k==='f')toggleFS();});
+addEventListener('click',e=>{if(e.target.closest('.btn,.dot,#notes,.cta,a'))return;if(e.clientX>innerWidth*0.66)nextS();else if(e.clientX<innerWidth*0.16)prevS();});
+const notesPane=document.getElementById('notes');function toggleNotes(){notesPane.classList.toggle('open');}
+document.getElementById('notesBtn').onclick=toggleNotes;
+function toggleFS(){const el=document.documentElement;try{if(!document.fullscreenElement)el.requestFullscreen&&el.requestFullscreen();else document.exitFullscreen&&document.exitFullscreen();}catch(_){}}
+document.getElementById('fsBtn').onclick=toggleFS;
+renderText(0);bar.style.width='0%';dotsEl.children[0].classList.add('on');
+</script>
+</body>
+</html>
