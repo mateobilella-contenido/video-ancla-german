@@ -63,6 +63,9 @@ svg text:not([fill]):not([fill] *){fill:var(--papel)}
 #notes p.ctaNote{color:var(--lime);font-weight:600}
 .help{position:fixed;left:22px;top:20px;z-index:7;font-size:12px;color:var(--muted);line-height:1.7;pointer-events:none}.help b{color:var(--papel);font-family:var(--display)}
 @media (max-width:900px){.slidewrap{grid-template-columns:1fr;gap:16px}.art svg{max-height:40vh}.help{display:none}.counter{top:14px;right:14px}}
+.app{white-space:nowrap}
+.app img{height:1.4em;width:1.4em;padding:.12em;margin:-.1em .3em -.1em 0;vertical-align:-.32em;background:#fff;border-radius:.26em;object-fit:contain}
+h1 .app img{height:.86em;width:.86em;padding:.1em;margin:0 .18em 0 0;vertical-align:-.08em;border-radius:.2em}
 </style>
 </head>
 <body>
@@ -82,6 +85,10 @@ svg text:not([fill]):not([fill] *){fill:var(--papel)}
 <div id="notes"><h3>Notas de orador</h3><div id="notesBody"></div></div>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
+/* logos de apps: se agregan solos al lado del nombre en los textos */
+const LOGOS={Claude:'claude.svg',ChatGPT:'chatgpt.svg',Higgsfield:'higgsfield.png',Canva:'canva.svg',Shopify:'shopify.svg',Impultienda:'impultienda.png',Instagram:'instagram.svg',Facebook:'facebook.svg',Meta:'meta.svg'};
+const conLogos=t=>t.replace(/\b(Claude|ChatGPT|Higgsfield|Canva|Shopify|Impultienda|Instagram|Facebook|Meta)\b/g,n=>`<span class="app"><img src="img/logos/${LOGOS[n]}" alt="">${n}</span>`);
+const LG=(n,x,y,s)=>`<g transform="translate(${x},${y})"><rect width="${s}" height="${s}" rx="${s*.24}" fill="#fff"/><image href="img/logos/${LOGOS[n]}" x="${s*.13}" y="${s*.13}" width="${s*.74}" height="${s*.74}"/></g>`;
 const CTA='Escribime la palabra PROMPT por Instagram (@ger_narvaez) y te mando los prompts que uso.';
 
 /* ===== AVATAR recurrente (mismo personaje en todas las slides) ===== */
@@ -136,7 +143,7 @@ idea:`<svg viewBox="0 0 560 470" class="svgrow" role="img" aria-label="El avatar
  <ellipse cx="120" cy="430" rx="82" ry="15" fill="rgba(0,0,0,.3)"/>
  <g transform="translate(120,430) scale(1.1)" class="flo">${AV('point')}</g>
  <g transform="translate(250,70)" class="flo2"><rect x="0" y="0" width="290" height="330" rx="18" fill="#141b26" stroke="#2c3850"/>
-   <rect x="0" y="0" width="290" height="40" rx="18" fill="#1d2634"/><circle cx="24" cy="20" r="6" fill="#C9F58C"/><text x="44" y="26" font-size="15" fill="#cfe6bd">Claude</text>
+   <rect x="0" y="0" width="290" height="40" rx="18" fill="#1d2634"/>${LG('Claude',13,8,24)}<text x="45" y="26" font-size="15" fill="#cfe6bd">Claude</text>
    <rect x="20" y="58" width="200" height="34" rx="12" fill="#243040"/><text x="34" y="80" font-size="14" fill="#cbd3de">Dame 10 ideas de ebook…</text>
    ${['Finanzas para autónomos','Glúteos en casa','Dormir mejor sin pastillas','Primer negocio con IA'].map((t,i)=>`<g transform="translate(20,${110+i*52})"><rect x="0" y="0" width="250" height="40" rx="12" fill="#2a3a24"/><circle cx="24" cy="20" r="10" fill="#FFC24B"/><path d="M24 15 v6 M21 24 h6" stroke="#7a4d08" stroke-width="2"/><text x="44" y="25" font-size="14" font-weight="600" fill="#e6e3d9">${t}</text></g>`).join('')}
  </g>
@@ -168,8 +175,8 @@ vender:`<svg viewBox="0 0 560 470" class="svgrow" role="img" aria-label="El avat
  <g transform="translate(110,432) scale(1.05)" class="flo">${AV('point')}</g>
  <g transform="translate(240,70)" class="flo2"><rect x="0" y="0" width="300" height="320" rx="18" fill="#141b26" stroke="#2c3850"/>
    <rect x="0" y="0" width="300" height="40" rx="18" fill="#1d2634"/>
-   <rect x="20" y="52" width="130" height="34" rx="10" fill="#A9D18E"/><text x="85" y="74" font-size="14" font-weight="700" fill="#0b1308" text-anchor="middle">Impultienda</text>
-   <rect x="160" y="52" width="120" height="34" rx="10" fill="#243040"/><text x="220" y="74" font-size="14" font-weight="600" fill="#cbd3de" text-anchor="middle">Shopify</text>
+   <rect x="20" y="52" width="130" height="34" rx="10" fill="#A9D18E"/>${LG('Impultienda',27,58,22)}<text x="99" y="74" font-size="14" font-weight="700" fill="#0b1308" text-anchor="middle">Impultienda</text>
+   <rect x="160" y="52" width="120" height="34" rx="10" fill="#243040"/>${LG('Shopify',172,58,22)}<text x="232" y="74" font-size="14" font-weight="600" fill="#cbd3de" text-anchor="middle">Shopify</text>
    <g transform="translate(40,110)"><rect x="0" y="0" width="100" height="130" rx="10" fill="#1d2634" stroke="#36435c"/><rect x="0" y="0" width="100" height="50" rx="10" fill="#FF8ab0"/><rect x="12" y="64" width="76" height="8" rx="4" fill="#59647a"/><rect x="12" y="80" width="56" height="8" rx="4" fill="#3c465a"/></g>
    <text x="162" y="130" font-size="15" fill="#9aa4b4">Producto digital</text>
    <text x="162" y="158" font-size="26" font-weight="700" fill="#C9F58C">$19</text>
@@ -198,7 +205,7 @@ marketing:`<svg viewBox="0 0 560 470" class="svgrow" role="img" aria-label="El a
    <rect x="26" y="128" width="140" height="46" rx="10" fill="rgba(201,245,140,.18)"/><text x="96" y="148" font-size="12" fill="#C9F58C" text-anchor="middle">el paso completo</text><text x="96" y="165" font-size="12" font-weight="700" fill="#C9F58C" text-anchor="middle">está en la guía →</text>
    <g fill="#fff" opacity=".9"><path d="M150 230 c-6 -8 -18 -2 -14 8 c2 6 14 12 14 12 s12 -6 14 -12 c4 -10 -8 -16 -14 -8Z"/><text x="150" y="266" font-size="11" fill="#fff" text-anchor="middle">1.2k</text></g>
  </g>
- <text x="380" y="436" font-size="15" fill="#9aa4b4" text-anchor="middle">gratis · pedile 50 a Claude</text>
+ <text x="380" y="436" font-size="15" fill="#9aa4b4" text-anchor="middle">gratis · pedile 50 a Claude</text>${LG('Claude',486,419,24)}
 </svg>`,
 
 cierre:`<svg viewBox="0 0 560 470" class="svgrow" role="img" aria-label="Cierre: escribí PROMPT">
@@ -243,7 +250,7 @@ function renderText(i){const s=SLIDES[i];
   if(s.lead) t+='<p class="lead">'+s.lead+'</p>';
   if(s.points){t+='<ul class="points">';s.points.forEach(p=>t+='<li>'+p+'</li>');t+='</ul>';}
   if(s.cta) t+='<div class="cta">'+ctaSVG+'<span>'+CTA+'</span></div>';
-  slideEl.innerHTML='<div class="col">'+t+'</div><div class="art">'+(ART[s.scene]||'')+'</div>';fixAnim();
+  slideEl.innerHTML='<div class="col">'+conLogos(t)+'</div><div class="art">'+(ART[s.scene]||'')+'</div>';fixAnim();
   let n='';s.notes.forEach(p=>{const c=p.indexOf('PROMPT')>-1&&p.indexOf('Instagram')>-1;n+='<p'+(c?' class="ctaNote"':'')+'>'+p+'</p>';});
   notesBody.innerHTML=n;
   requestAnimationFrame(()=>{slideEl.classList.add('in');const lis=slideEl.querySelectorAll('.points li');lis.forEach((li,k)=>{li.style.animationDelay=(0.28+k*0.1)+'s';li.classList.add('show');});});}
