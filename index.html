@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>La forma más simple con IA</title>
-<meta name="claude:search" content="Presentación ilustrada y animada para el video ancla de Germán Narváez: la forma más simple de ganar plata con Claude creando y vendiendo un ebook. Un avatar estilo muñeco acompaña cada slide haciendo el recorrido: encontrar la idea, crear el ebook con Claude, publicarlo en Impultienda o Shopify, ponerle precio y venderlo con contenido. Fondo con auroras y glow, notas de orador. CTA a la palabra PROMPT.">
+<meta name="claude:search" content="Presentación ilustrada y animada para el video ancla de Germán Narváez: la forma más simple de ganar plata con Claude creando y vendiendo un ebook. Un avatar estilo muñeco acompaña cada slide haciendo el recorrido: encontrar la idea, crear el ebook con Claude, publicarlo en Impultienda o Shopify, ponerle precio y venderlo con contenido. Fondo con auroras y glow, notas de orador. CTA: link en la descripción para agendar una llamada gratuita.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 :root{--tinta:#0A0D13;--card:#141b26;--card2:#1d2634;--papel:#F3F1E9;--sage:#A9D18E;--lime:#C9F58C;--coral:#FF5B4C;--gold:#FFC24B;--sky:#58b6ff;--muted:#8b95a6;--line:rgba(243,241,233,.16);--display:'Space Grotesk',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif}
@@ -89,7 +89,7 @@ h1 .app img{height:.86em;width:.86em;padding:.1em;margin:0 .18em 0 0;vertical-al
 const LOGOS={Claude:'claude.svg',ChatGPT:'chatgpt.svg',Higgsfield:'higgsfield.png',Canva:'canva.svg',Shopify:'shopify.svg',Impultienda:'impultienda.png',Instagram:'instagram.svg',Facebook:'facebook.svg',Meta:'meta.svg'};
 const conLogos=t=>t.replace(/\b(Claude|ChatGPT|Higgsfield|Canva|Shopify|Impultienda|Instagram|Facebook|Meta)\b/g,n=>`<span class="app"><img src="img/logos/${LOGOS[n]}" alt="">${n}</span>`);
 const LG=(n,x,y,s)=>`<g transform="translate(${x},${y})"><rect width="${s}" height="${s}" rx="${s*.24}" fill="#fff"/><image href="img/logos/${LOGOS[n]}" x="${s*.13}" y="${s*.13}" width="${s*.74}" height="${s*.74}"/></g>`;
-const CTA='Escribime la palabra PROMPT por Instagram (@ger_narvaez) y te mando los prompts que uso.';
+const CTA='En la descripción del video tenés el link para agendar una llamada gratuita conmigo o con mi equipo.';
 
 /* ===== AVATAR recurrente (mismo personaje en todas las slides) ===== */
 function AV(pose){
@@ -208,11 +208,11 @@ marketing:`<svg viewBox="0 0 560 470" class="svgrow" role="img" aria-label="El a
  <text x="380" y="436" font-size="15" fill="#9aa4b4" text-anchor="middle">gratis · pedile 50 a Claude</text>${LG('Claude',486,419,24)}
 </svg>`,
 
-cierre:`<svg viewBox="0 0 560 470" class="svgrow" role="img" aria-label="Cierre: escribí PROMPT">
+cierre:`<svg viewBox="0 0 560 470" class="svgrow" role="img" aria-label="Cierre: agendá una llamada gratuita, link en la descripción">
  <ellipse cx="140" cy="432" rx="90" ry="16" fill="rgba(0,0,0,.3)"/>
  <g transform="translate(140,432) scale(1.18)" class="flo">${AV('point')}</g>
- <g transform="translate(300,150)" class="pls"><rect x="0" y="0" width="250" height="110" rx="20" fill="#C9F58C"/><text x="125" y="48" font-size="20" font-weight="700" fill="#0a1206" text-anchor="middle">Escribí "PROMPT"</text><text x="125" y="82" font-size="17" font-weight="600" fill="#1c3a0e" text-anchor="middle">@ger_narvaez</text></g>
- <g transform="translate(300,300)"><rect x="0" y="0" width="250" height="50" rx="12" fill="#141b26" stroke="#2c3850"/><text x="20" y="32" font-size="14" fill="#9aa4b4">y te mando los prompts que uso</text></g>
+ <g transform="translate(300,150)" class="pls"><rect x="0" y="0" width="250" height="110" rx="20" fill="#C9F58C"/><text x="125" y="48" font-size="20" font-weight="700" fill="#0a1206" text-anchor="middle">Llamada gratuita</text><text x="125" y="82" font-size="17" font-weight="600" fill="#1c3a0e" text-anchor="middle">conmigo o con mi equipo</text></g>
+ <g transform="translate(300,300)"><rect x="0" y="0" width="250" height="50" rx="12" fill="#141b26" stroke="#2c3850"/><text x="125" y="32" font-size="16" font-weight="600" fill="#C9F58C" text-anchor="middle">↓ link en la descripción</text></g>
  ${COINS(330,140,3)}
 </svg>`
 };
@@ -234,8 +234,8 @@ const SLIDES=[
   notes:['Un ebook así suele ir entre 15 y 40 dólares, o su equivalente en pesos. No le tengas miedo al precio: no estás cobrando por las páginas, estás cobrando por resolverle el problema a esa persona.']},
  {scene:'marketing',kicker:'Marketing gratis',title:'Un posteo de lista con gancho',points:['"3 señales de que… la número 1 te sorprende".','Das la 1 y la 2, y en el medio el llamado a la guía.','Pedile a Claude 50 de estos para tu nicho.'],
   notes:['El producto y la tienda no sirven si nadie los ve, y esto es gratis: contenido corto. Un formato que funciona siempre es el posteo o Reel de lista con gancho: das la señal 1 y la 2, y en el medio metés el llamado a la acción: "el paso a paso completo está en la guía, te dejo el link".','Cuando ponés "número 1", la cabeza ya sabe que hay un "número 2", y la persona se queda. Y le podés pedir a Claude que te genere 50 de estos para tu nicho.']},
- {scene:'cierre',kicker:'Próximo paso',cta:true,title:'Te paso los prompts que uso',points:['Encontrás la idea, Claude arma el ebook, lo publicás, lo movés gratis.','No es magia, es laburo. Pero lo que tardaba meses hoy es una tarde.'],
-  notes:['Resumen: encontrás una idea que resuelve un problema, le pedís el ebook a Claude, lo publicás en Impultienda o Shopify y lo movés gratis con contenido corto. La forma más simple que conozco.',CTA+' Te mando el de las ideas y el que arma el ebook entero. Nos vemos en el próximo.']}
+ {scene:'cierre',kicker:'Próximo paso',cta:true,title:'Agendá una llamada gratuita',points:['Encontrás la idea, Claude arma el ebook, lo publicás, lo movés gratis.','No es magia, es laburo. Pero lo que tardaba meses hoy es una tarde.'],
+  notes:['Resumen: encontrás una idea que resuelve un problema, le pedís el ebook a Claude, lo publicás en Impultienda o Shopify y lo movés gratis con contenido corto. La forma más simple que conozco.',CTA+' Vemos tu caso y cómo aplicar esto a lo tuyo. Nos vemos en el próximo.']}
 ];
 
 const slideEl=document.getElementById('slide'),notesBody=document.getElementById('notesBody'),dotsEl=document.getElementById('dots'),bar=document.getElementById('bar');
@@ -251,7 +251,7 @@ function renderText(i){const s=SLIDES[i];
   if(s.points){t+='<ul class="points">';s.points.forEach(p=>t+='<li>'+p+'</li>');t+='</ul>';}
   if(s.cta) t+='<div class="cta">'+ctaSVG+'<span>'+CTA+'</span></div>';
   slideEl.innerHTML='<div class="col">'+conLogos(t)+'</div><div class="art">'+(ART[s.scene]||'')+'</div>';fixAnim();
-  let n='';s.notes.forEach(p=>{const c=p.indexOf('PROMPT')>-1&&p.indexOf('Instagram')>-1;n+='<p'+(c?' class="ctaNote"':'')+'>'+p+'</p>';});
+  let n='';s.notes.forEach(p=>{const c=p.indexOf('En la descripción')>-1;n+='<p'+(c?' class="ctaNote"':'')+'>'+p+'</p>';});
   notesBody.innerHTML=n;
   requestAnimationFrame(()=>{slideEl.classList.add('in');const lis=slideEl.querySelectorAll('.points li');lis.forEach((li,k)=>{li.style.animationDelay=(0.28+k*0.1)+'s';li.classList.add('show');});});}
 let cur=0;
